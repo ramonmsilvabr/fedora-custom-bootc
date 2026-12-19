@@ -1,0 +1,52 @@
+# Diagnostics
+kernel-tools
+vulkan-tools
+usbutils
+sysfsutils
+pciutils
+smartmontools
+drm_info
+# CLI tools
+distrobox
+podman-compose
+git
+tree
+rclone
+fastfetch
+fpaste
+avahi-tools
+bash-color-prompt
+zip
+whois
+mtr
+wireguard-tools
+ImageMagick
+wget2
+mailcap
+# Fonts
+open-sans-fonts
+liberation-mono-fonts
+liberation-sans-fonts
+liberation-serif-fonts
+google-noto-color-emoji-fonts
+google-noto-emoji-fonts
+adobe-source-code-pro-fonts
+# Language support
+# - English
+langpacks-en
+langpacks-fonts-en
+hunspell-en
+hyphen-en
+glibc-langpack-en
+# - Português do Brasil
+langpacks-pt_BR
+langpacks-fonts-pt
+hunspell-pt-BR
+hyphen-pt-BR
+glibc-langpack-pt
+# Common software addons
+papers-thumbnailer
+gst-thumbnailers
+glycin-thumbnailer
+ffmpegthumbnailer
+papers-previewer

@@ -1,14 +1,13 @@
-# Desktop Environment: GNOME Shell with Mutter
+# Desktop environment
 gnome-shell
-# Default utilties for GNOME
-nautilus
+# Portals
+xdg-utils
+# Apps
 ptyxis
-gnome-backgrounds
-papers-thumbnailer
-gst-thumbnailers
+nautilus
+sushi
 gnome-epub-thumbnailer
-glycin-thumbnailer
-ffmpegthumbnailer
+papers-nautilus
 gnome-tour
 gnome-disk-utility
 gnome-initial-setup
@@ -16,18 +15,17 @@ gnome-software-fedora-langpacks
 gnome-software
 gnome-bluetooth
 gnome-color-manager
+malcontent-control
+# Wallpapers
+gnome-backgrounds
+# Backends
 ibus-typing-booster
 ibus-gtk4
 ibus-setup
 gvfs-fuse
 gvfs-smb
 gvfs-mtp
-mailcap
-sushi
-wl-clipboard
-malcontent-control
-cifs-utils
+gvfs-afc
 gamemode
 libcanberra-backend-pulse
-papers-previewer
-papers-nautilus
+wl-clipboard

@@ -1,0 +1,51 @@
+# Some packages come directly from the base bootc image which they are not needed again here.
+# Kernel Base extras
+audit
+auditctl
+kernel-modules-extra
+ntsync-autoload
+plymouth
+plymouth-core-libs
+plymouth-graphics-libs
+plymouth-plugin-label
+plymouth-plugin-two-step
+plymouth-scripts
+plymouth-system-theme
+plymouth-theme-spinner
+# Network and Connectivity
+@networkmanager-submodules
+NetworkManager-config-connectivity-fedora
+nss-mdns
+firewalld
+# Hardware, Firmware e Microcode extras
+iwlwifi-mvm-firmware
+alsa-sof-firmware
+thermald
+mcelog
+tuned
+tuned-ppd
+mesa-dri-drivers
+mesa-vulkan-drivers
+mesa-libGL
+mesa-libOpenCL
+pipewire-plugin-libcamera
+pipewire-jack-audio-connection-kit
+# Storage and Filesystems extras
+btrfs-assistant
+btrfsmaintenance
+snapper
+samba-client
+samba-winbind-clients
+cifs-utils
+# Mídia e Codecs
+cups
+gutenprint
+hplip
+cups-browsed
+cups-filters-driverless
+foo2zjs
+splix
+@multimedia
+ffmpeg-free
+intel-mediasdk
+intel-vpl-gpu-rt
