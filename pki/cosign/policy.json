@@ -6,16 +6,7 @@
   ],
   "transports": {
     "docker": {
-      "ghcr.io/ramonmsilvabr/fedora-bootc-gnome": [
-        {
-          "type": "sigstoreSigned",
-          "keyPath": "/etc/pki/containers/ramonmsilvabr.pub",
-          "signedIdentity": {
-            "type": "matchRepository"
-          }
-        }
-      ],
-      "ghcr.io/ramonmsilvabr/fedora-bootc-gnome-nvidia": [
+      "ghcr.io/ramonmsilvabr/fedora-gnome": [
         {
           "type": "sigstoreSigned",
           "keyPath": "/etc/pki/containers/ramonmsilvabr.pub",

@@ -1,5 +1,3 @@
 docker:
-  ghcr.io/ramonmsilvabr/fedora-bootc-gnome:
-    use-sigstore-attachments: true
-  ghcr.io/ramonmsilvabr/fedora-bootc-gnome-nvidia:
+  ghcr.io/ramonmsilvabr/fedora-gnome:
     use-sigstore-attachments: true
