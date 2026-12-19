@@ -3,15 +3,6 @@
 audit
 auditctl
 kernel-modules-extra
-ntsync-autoload
-plymouth
-plymouth-core-libs
-plymouth-graphics-libs
-plymouth-plugin-label
-plymouth-plugin-two-step
-plymouth-scripts
-plymouth-system-theme
-plymouth-theme-spinner
 # Network and Connectivity
 @networkmanager-submodules
 NetworkManager-config-connectivity-fedora

@@ -1,3 +1,14 @@
+# Base
+ntsync-autoload
+plymouth
+plymouth-core-libs
+plymouth-graphics-libs
+plymouth-plugin-label
+plymouth-plugin-two-step
+plymouth-scripts
+plymouth-system-theme
+plymouth-theme-spinner
+kmscon-freetype
 # Diagnostics
 kernel-tools
 vulkan-tools
