@@ -2,12 +2,10 @@
 ARG FEDORA_VERSION=45
 # Pull fedora-bootc from official quay.io repo as final image
 FROM quay.io/fedora/fedora-bootc:${FEDORA_VERSION} as final
-# Change working directory
+# Stage 1 - Preparation: copies, kargs and custom configs 
 RUN mkdir /tmp/workdir
 WORKDIR /tmp/workdir
-# Copy all the scripts, configs and package lists
 COPY /packages/* /configs/* /scripts/* /services/* ./
-# Stage 1 - Preparation: copies, kargs and custom configs 
 RUN dnf install -y 'dnf5-command(config-manager)' && \
     dnf upgrade -y --refresh && \
     mv -v ./0-custom-kargs.toml /usr/lib/bootc/kargs.d/ && \
