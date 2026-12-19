@@ -1,4 +1,4 @@
-name: open source build
+name: gnome build
 
 on:
   workflow_dispatch:
@@ -60,7 +60,7 @@ jobs:
             --skip-unused-stages=false \
             --security-opt label=disable \
             -t "localhost/bootc-raw:latest" \
-            -f ./builds/open-source/Containerfile \
+            -f ./builds/gnome/Containerfile \
             -v "$(pwd):/run/src" \
             --build-arg FEDORA_VERSION=${{ env.SELECTED_VERSION }} \
             --build-arg IMAGE_VERSION=${{ steps.meta.outputs.date }} \
