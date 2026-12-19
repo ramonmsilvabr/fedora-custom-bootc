@@ -6,15 +6,12 @@ kernel-modules-extra
 # Network and Connectivity
 @networkmanager-submodules
 NetworkManager-config-connectivity-fedora
-nss-mdns
-firewalld
 # Hardware, Firmware e Microcode extras
 iwlwifi-mvm-firmware
 alsa-sof-firmware
 thermald
 mcelog
 tuned
-tuned-ppd
 mesa-dri-drivers
 mesa-vulkan-drivers
 mesa-libGL
@@ -25,9 +22,6 @@ pipewire-jack-audio-connection-kit
 btrfs-assistant
 btrfsmaintenance
 snapper
-samba-client
-samba-winbind-clients
-cifs-utils
 # Mídia e Codecs
 cups
 gutenprint

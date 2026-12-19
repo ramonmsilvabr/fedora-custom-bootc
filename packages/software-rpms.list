@@ -16,6 +16,7 @@ usbutils
 sysfsutils
 pciutils
 smartmontools
+cifs-utils
 drm_info
 # CLI tools
 distrobox
@@ -34,6 +35,12 @@ wireguard-tools
 ImageMagick
 wget2
 mailcap
+# Protocols
+samba-client
+samba-winbind-clients
+nss-mdns
+# Security
+firewalld
 # Fonts
 open-sans-fonts
 liberation-mono-fonts
