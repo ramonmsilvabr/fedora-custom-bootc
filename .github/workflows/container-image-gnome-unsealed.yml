@@ -7,10 +7,7 @@ on:
         description: 'Fedora version'
         required: true
         type: choice
-        options:
-          0 : 44
-          1 : 45
-          2 : 46
+        options: [44, 45, 46]
         default: 45
 
 env:
