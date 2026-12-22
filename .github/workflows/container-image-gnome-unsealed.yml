@@ -36,8 +36,8 @@ jobs:
       - name: Generate build metadata
         id: meta
         run: |
-          VERSION=${{ env.SELECTED_VERSION }}
-          case "${{ VERSION }}" in
+          VERSION="${{ env.SELECTED_VERSION }}"
+          case "${VERSION}" in
             45) channel=latest ;;
             44) channel=gts ;;
             46) channel=rawhide ;;
