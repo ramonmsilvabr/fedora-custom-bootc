@@ -35,6 +35,11 @@ wireguard-tools
 ImageMagick
 wget2
 mailcap
+time
+xxd
+bc
+compsize
+man-pages
 # Protocols
 samba-client
 samba-winbind-clients
