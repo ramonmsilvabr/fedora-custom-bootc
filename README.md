@@ -28,7 +28,7 @@ Puxe a imagem e compile pelo podman, após terminar faça o switch via bootc.
 ```
 git clone https://github.com/ramonmsilvabr/fedora-bootc-gnome.git
 sudo podman pull quay.io/fedora/fedora-bootc:45
-sudo podman build --build-arg FEDORA_VERSION=45 --build-arg IMAGE_VERSION=$(date +%Y%m%d).0 -t fedora-bootc-gnome-nvidia . -f builds/open-source/Containerfile
+sudo podman build --build-arg FEDORA_VERSION=45 --build-arg IMAGE_VERSION=$(date +%Y%m%d).0 -t fedora-bootc-gnome . -f builds/gnome/Containerfile
 sudo bootc switch --transport containers-storage localhost/fedora-bootc-gnome:latest
 ```
 
@@ -66,7 +66,7 @@ gh secret set COSIGN_PASSWORD -R usuario/repositorio
 
 ## Observações
 
-- A imagem local não possui suporte para Secure Boot e assinatura do registro, para isso você precisa realizar um fork do projeto.
+- A imagem local não possui assinatura do registro, para isso você precisa realizar um fork do projeto.
 
 # Fork de repositório
 
