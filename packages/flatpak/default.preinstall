@@ -5,3 +5,7 @@ Remote=flathub
 [Flatpak Preinstall io.github.vikdevelop.SaveDesktop]
 Branch=stable
 Remote=flathub
+
+[Flatpak Preinstall io.github.kolunmi.Bazaar]
+Branch=stable
+Remote=flathub
