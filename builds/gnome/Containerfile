@@ -18,8 +18,8 @@ ARG BUILD_DATE=unknown
 ARG IMAGE_VERSION
 ARG FEDORA_VERSION
 LABEL org.opencontainers.image.version="${FEDORA_VERSION}.${IMAGE_VERSION}"
-RUN chmod +x ./generate-os-release.sh && \
-    bash -c ./generate-os-release.sh
+RUN chmod +x ./generate-os-release-gnome.sh && \
+    bash -c ./generate-os-release-gnome.sh
 # Stage 2 - Hardware support
 RUN grep -v '^#' ./hardware-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False  
 # Stage 3 - Software support
