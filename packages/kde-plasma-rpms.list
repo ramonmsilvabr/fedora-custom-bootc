@@ -1,0 +1,32 @@
+# Desktop environment
+plasma-desktop
+plasma-workspace
+plasma-login-manager
+kcm-plasmalogin
+# Backends
+oo7-daemon
+oo7-portal
+pam_oo7
+xdg-desktop-portal-kde
+xdg-utils
+kde-gtk-config
+polkit-kde
+kdegraphics-thumbnailers
+ffmpegthumbs
+libcanberra-backend-pulse
+tuned-ppd
+powerdevil
+bluedevil
+# Appearence
+plasma-workspace-wallpapers
+breeze-icon-theme
+breeze-gtk
+# Apps
+dolphin
+kscreen
+konsole
+kio-admin
+kde-connect
+plasma-pa
+plasma-nm
+plasma-keyboard
