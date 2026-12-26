@@ -46,6 +46,8 @@ samba-winbind-clients
 nss-mdns
 # Security
 firewalld
+# Apps
+flatpak
 # Fonts
 open-sans-fonts
 liberation-mono-fonts
