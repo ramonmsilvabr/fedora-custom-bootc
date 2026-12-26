@@ -1,0 +1,56 @@
+# Fedora version selection
+ARG FEDORA_VERSION=45
+# Pull fedora-bootc from official quay.io repo as final image
+FROM quay.io/fedora/fedora-bootc:${FEDORA_VERSION} as final
+# Stage 1 - Preparation: copies, kargs and custom configs 
+RUN mkdir /tmp/workdir
+WORKDIR /tmp/workdir
+COPY /packages/* /configs/* /scripts/* /services/* ./
+RUN dnf install -y 'dnf5-command(config-manager)' && \
+    dnf upgrade -y --refresh && \
+    mv -v ./0-custom-kargs.toml /usr/lib/bootc/kargs.d/ && \
+    mkdir -p /usr/lib/systemd/zram-generator.conf.d /usr/lib/systemd/oomd.conf.d && \
+    mv -v ./zram-generator.conf /usr/lib/systemd/zram-generator.conf.d/1-zram-custom.conf && \
+    mv -v ./oomd.conf /usr/lib/systemd/oomd.conf.d/1-oomd-custom.conf && \
+    mv -v ./nouveau.conf /usr/lib/modprobe.d/ && \
+    mv -v ./bootc-fetch-apply-updates.service /usr/lib/systemd/system/bootc-fetch-apply-updates.service
+ARG BUILD_DATE=unknown
+ARG IMAGE_VERSION
+ARG FEDORA_VERSION
+LABEL org.opencontainers.image.version="${FEDORA_VERSION}.${IMAGE_VERSION}"
+RUN chmod +x ./generate-os-release-kde-plasma.sh && \
+    bash -c ./generate-os-release-kde-plasma.sh
+# Stage 2 - Hardware support
+RUN grep -v '^#' ./hardware-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False  
+# Stage 3 - Software support
+RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False && \
+    mkdir -p /etc/plymouth && \
+    mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf
+# Stage 4 - KDE Desktop with addons
+RUN grep -v '^#' ./kde-plasma-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False
+# Stage 5 - Flatpak environment for first time use
+RUN mv -v ./flatpak-repo-config.sh /usr/libexec/ && \
+    chmod +x /usr/libexec/flatpak-repo-config.sh && \
+    mv -v ./default.preinstall /usr/share/flatpak/preinstall.d/ && \
+    mv -v ./flatpak-repo-config.service /usr/lib/systemd/system/ && \
+    mv -v ./flatpak-preinstall.service /usr/lib/systemd/system/ && \
+    systemctl enable flatpak-repo-config.service && \
+    systemctl enable flatpak-preinstall.service
+# Stage 6 - Signature check
+COPY /pki/cosign/cosign.pub /etc/pki/containers/ramonmsilvabr.pub
+COPY /pki/cosign/policy.json /etc/containers/policy.json
+COPY /pki/cosign/ramonmsilvabr.yaml /etc/containers/registries.d/ramonmsilvabr.yaml
+# Stage 7 - initramfs regen with dracut
+WORKDIR /
+RUN chmod +x /tmp/workdir/initramfs-regen.sh && \
+    bash -c /tmp/workdir/initramfs-regen.sh
+# Stage 8 - Cleanup and lint
+RUN systemctl mask systemd-remount-fs.service && \
+    systemctl mask rpm-ostree-countme.timer && \
+    rm -rvf /tmp/workdir && \
+    dnf clean all && \
+    rm -rfv /var/cache/* \
+        /var/log/* \
+        /var/tmp/* \
+        /var/lib/dnf/*
+RUN bootc container lint
