@@ -1,3 +1,5 @@
 docker:
   ghcr.io/ramonmsilvabr/fedora-gnome:
     use-sigstore-attachments: true
+  ghcr.io/ramonmsilvabr/fedora-kde-plasma:
+    use-sigstore-attachments: true
