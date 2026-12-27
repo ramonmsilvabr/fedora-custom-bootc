@@ -23,7 +23,6 @@ RUN dnf install -y 'dnf5-command(config-manager)' && \
     mkdir -p /usr/lib/systemd/zram-generator.conf.d /usr/lib/systemd/oomd.conf.d && \
     mv -v ./zram-generator.conf /usr/lib/systemd/zram-generator.conf.d/1-zram-custom.conf && \
     mv -v ./oomd.conf /usr/lib/systemd/oomd.conf.d/1-oomd-custom.conf && \
-    mv -v ./nvidia.conf /usr/lib/modprobe.d/ && \
     mv -v ./nvidia-no-throttle.service /usr/lib/systemd/system/ && \
     mkdir -p /etc/plymouth && \
     mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf && \
@@ -60,7 +59,6 @@ RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y --set
     dnf config-manager addrepo -y --from-repofile=https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo && \
     dnf install -y nvidia-settings && \
     grep -v '^#' ./software-container-nvidia-rpms.list | tr '\n' ' ' | xargs dnf install -y --nogpgcheck
- 
 # Stage 4 - GNOME Desktop with addons
 RUN grep -v '^#' ./gnome-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False && \
     dnf config-manager addrepo -y --from-repofile=https://ramonmsilvabr.github.io/gnome-software-plugin-bootc/gnome-software-bootc.repo && \
