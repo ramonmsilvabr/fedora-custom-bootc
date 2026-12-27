@@ -1,0 +1,6 @@
+# Libraries
+nvidia-driver
+nvidia-driver-cuda
+nvidia-modprobe
+# Video acceleration
+libva-nvidia-driver
