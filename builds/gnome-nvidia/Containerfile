@@ -42,7 +42,7 @@ RUN dnf config-manager addrepo -y --from-repofile=https://negativo17.org/repos/f
     rpm -vi --nodeps ./nvidia-kmod-common*.rpm && \
     dnf install -y ./kmod-nvidia*.rpm && \
     grep -v '^#' ./hardware-nvidia-rpms.list | tr '\n' ' ' | xargs dnf install -y && \
-    mv -v ./nvidia.conf /usr/lib/modprobe.d/ &&
+    mv -v ./nvidia.conf /usr/lib/modprobe.d/ && \
     mv -v ./nvidia-no-throttle.service /usr/lib/systemd/system/ && \
     systemctl enable nvidia-no-throttle.service
 ARG SECUREBOOT=true

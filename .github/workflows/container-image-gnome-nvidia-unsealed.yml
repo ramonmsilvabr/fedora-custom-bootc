@@ -1,4 +1,4 @@
-name: gnome unsealed build
+name: gnome (nvidia) unsealed build
 
 on:
   workflow_dispatch:
@@ -63,7 +63,7 @@ jobs:
         run: |
             mkdir -p .actions
             echo -n "$PRIVATEKEY_BASE64" | base64 --decode > .actions/MOK.priv
-            
+
       - name: Build initial unchunked image
         run: |
           sudo podman build \
