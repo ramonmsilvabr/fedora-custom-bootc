@@ -15,6 +15,15 @@
           }
         }
       ],
+      "ghcr.io/ramonmsilvabr/fedora-gnome-nvidia": [
+        {
+          "type": "sigstoreSigned",
+          "keyPath": "/etc/pki/containers/ramonmsilvabr.pub",
+          "signedIdentity": {
+            "type": "matchRepository"
+          }
+        }
+      ],
       "ghcr.io/ramonmsilvabr/fedora-kde-plasma": [
         {
           "type": "sigstoreSigned",
