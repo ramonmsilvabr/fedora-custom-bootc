@@ -7,6 +7,8 @@ ConditionPathExists=/run/ostree-booted
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/bootc upgrade --quiet
+Nice=19
+IOSchedulingClass=idle
 
 # /usr/lib/systemd/system/service.d/10-timeout-abort.conf
 # This file is part of the systemd package.
