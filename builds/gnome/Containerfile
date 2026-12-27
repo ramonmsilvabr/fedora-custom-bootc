@@ -15,7 +15,8 @@ RUN dnf install -y 'dnf5-command(config-manager)' && \
     mv -v ./nouveau.conf /usr/lib/modprobe.d/ && \
     mkdir -p /etc/plymouth && \
     mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf && \
-    mv -v ./bootc-fetch-apply-updates.service /usr/lib/systemd/system/bootc-fetch-apply-updates.service
+    mv -v ./bootc-fetch-apply-updates.service /usr/lib/systemd/system/ && \
+    mv -v ./bootc-fetch-apply-updates.timer /usr/lib/systemd/system/
 ARG BUILD_DATE=unknown
 ARG IMAGE_VERSION
 ARG FEDORA_VERSION
