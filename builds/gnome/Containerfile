@@ -13,6 +13,8 @@ RUN dnf install -y 'dnf5-command(config-manager)' && \
     mv -v ./zram-generator.conf /usr/lib/systemd/zram-generator.conf.d/1-zram-custom.conf && \
     mv -v ./oomd.conf /usr/lib/systemd/oomd.conf.d/1-oomd-custom.conf && \
     mv -v ./nouveau.conf /usr/lib/modprobe.d/ && \
+    mkdir -p /etc/plymouth && \
+    mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf && \
     mv -v ./bootc-fetch-apply-updates.service /usr/lib/systemd/system/bootc-fetch-apply-updates.service
 ARG BUILD_DATE=unknown
 ARG IMAGE_VERSION
@@ -23,9 +25,7 @@ RUN chmod +x ./generate-os-release-gnome.sh && \
 # Stage 2 - Hardware support
 RUN grep -v '^#' ./hardware-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False  
 # Stage 3 - Software support
-RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False && \
-    mkdir -p /etc/plymouth && \
-    mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf
+RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False 
 # Stage 4 - GNOME Desktop with addons
 RUN grep -v '^#' ./gnome-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False && \
     dnf config-manager addrepo -y --from-repofile=https://ramonmsilvabr.github.io/gnome-software-plugin-bootc/gnome-software-bootc.repo && \

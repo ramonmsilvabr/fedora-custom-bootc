@@ -19,10 +19,15 @@ COPY /packages/* /configs/* /scripts/* /services/* ./
 RUN dnf install -y 'dnf5-command(config-manager)' && \
     dnf upgrade -y --refresh && \
     mv -v ./0-custom-kargs.toml /usr/lib/bootc/kargs.d/ && \
+    mv -v ./1-nvidia-kargs.toml /usr/lib/bootc/kargs.d/ && \
     mkdir -p /usr/lib/systemd/zram-generator.conf.d /usr/lib/systemd/oomd.conf.d && \
     mv -v ./zram-generator.conf /usr/lib/systemd/zram-generator.conf.d/1-zram-custom.conf && \
     mv -v ./oomd.conf /usr/lib/systemd/oomd.conf.d/1-oomd-custom.conf && \
-    mv -v ./nouveau.conf /usr/lib/modprobe.d/ && \
+    mv -v ./nvidia.conf /usr/lib/modprobe.d/ && \
+    mv -v ./nvidia-no-throttle.service /usr/lib/systemd/system/ && \
+    mkdir -p /etc/plymouth && \
+    mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf && \
+    systemctl enable nvidia-no-throttle.service && \
     mv -v ./bootc-fetch-apply-updates.service /usr/lib/systemd/system/bootc-fetch-apply-updates.service
 ARG BUILD_DATE=unknown
 ARG IMAGE_VERSION
@@ -37,14 +42,10 @@ COPY /pki/gpg/RPM-GPG-KEY-slaanesh /tmp
 RUN dnf config-manager addrepo -y --from-repofile=https://negativo17.org/repos/fedora-nvidia.repo && \
     echo "cd037a2d00bd3126e808d53921e28ca7bafabc1834abd675d4ad4b5b4d850f49  /tmp/RPM-GPG-KEY-slaanesh" | sha256sum -c - && \
     rpm --import /tmp/RPM-GPG-KEY-slaanesh && \
-    mv -v ./1-nvidia-kargs.toml /usr/lib/bootc/kargs.d/ && \
     dnf download -y --destdir=./ nvidia-kmod-common && \
     rpm -vi --nodeps ./nvidia-kmod-common*.rpm && \
     dnf install -y ./kmod-nvidia*.rpm && \
-    grep -v '^#' ./hardware-nvidia-rpms.list | tr '\n' ' ' | xargs dnf install -y && \
-    mv -v ./nvidia.conf /usr/lib/modprobe.d/ && \
-    mv -v ./nvidia-no-throttle.service /usr/lib/systemd/system/ && \
-    systemctl enable nvidia-no-throttle.service
+    grep -v '^#' ./hardware-nvidia-rpms.list | tr '\n' ' ' | xargs dnf install -y
 ARG SECUREBOOT=true
 COPY /pki/secureboot/MOK.der ./pki/ 
 RUN mv -v ./sign-kmods.sh ./pki/
@@ -59,8 +60,7 @@ RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y --set
     dnf config-manager addrepo -y --from-repofile=https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo && \
     dnf install -y nvidia-settings && \
     grep -v '^#' ./software-container-nvidia-rpms.list | tr '\n' ' ' | xargs dnf install -y --nogpgcheck && \
-    mkdir -p /etc/plymouth && \
-    mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf 
+ 
 # Stage 4 - GNOME Desktop with addons
 RUN grep -v '^#' ./gnome-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False && \
     dnf config-manager addrepo -y --from-repofile=https://ramonmsilvabr.github.io/gnome-software-plugin-bootc/gnome-software-bootc.repo && \

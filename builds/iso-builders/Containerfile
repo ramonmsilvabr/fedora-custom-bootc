@@ -1,9 +1,5 @@
-FROM quay.io/fedora/fedora-bootc:latest
+FROM quay.io/fedora/fedora-bootc:rawhide
 
-# Collecting your image bootc personalization
-ARG CONTAINER_NAME
-
-# Installs essential Anaconda packages to generate the live ISO with the installer
 RUN dnf install -qy \
     anaconda \
     anaconda-install-img-deps \
@@ -13,14 +9,9 @@ RUN dnf install -qy \
     net-tools \
     grub2-efi-x64-cdboot \
     plymouth \
-    cockpit-ws \
-    cockpit-bridge \
-    anaconda-webui \
-    firefox \
-    gnome-kiosk \
-    mesa-dri-drivers \
     default-fonts-core-sans \
-    jq
+    default-fonts-other-sans \
+    google-noto-sans-cjk-fonts
 
 # these are necessary build tools. if you use a separate build container then
 # these tools should be installed there
@@ -38,21 +29,20 @@ RUN mkdir -p /boot/efi && cp -ra /usr/lib/efi/*/*/EFI /boot/efi
 
 RUN mkdir -p /usr/lib/image-builder/bootc
 
-# Configured with inst.webui to launch anacondaWEBUI as the main installer
 RUN cat <<EOF > /usr/lib/image-builder/bootc/iso.yaml
 label: "Fedora-bootc-Installer"
 grub2:
   timeout: 5
   entries:
-    - name: "Install Fedora (bootc WebUI Wayland Local)"
-      linux: \${kernelpath} \${root} inst.webui
+    - name: "Install Fedora (bootc)"
+      linux: \${kernelpath} \${root} inst.graphical
       initrd: \${initrdpath}
 EOF
 
 # some configuration for anaconda
 
 COPY <<EOT /usr/share/anaconda/interactive-defaults.ks
-bootc --source-imgref registry:${CONTAINER_NAME} --target-imgref ${CONTAINER_NAME}
+bootc --source-imgref registry:ghcr.io/ramonmsilvabr/fedora-gnome-nvidia:latest --target-imgref ghcr.io/ramonmsilvabr/fedora-gnome-nvidia:latest
 EOT
 
 # ---
