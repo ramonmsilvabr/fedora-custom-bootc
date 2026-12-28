@@ -6,7 +6,7 @@ ConditionPathExists=/run/ostree-booted
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/bootc upgrade --quiet
+ExecStart=/usr/bin/bootc upgrade --quiet 2> /dev/null
 Nice=19
 IOSchedulingClass=idle
 
