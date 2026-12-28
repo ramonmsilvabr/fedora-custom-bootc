@@ -12,7 +12,6 @@ RUN dnf install -y 'dnf5-command(config-manager)' && \
     mkdir -p /usr/lib/systemd/zram-generator.conf.d /usr/lib/systemd/oomd.conf.d && \
     mv -v ./zram-generator.conf /usr/lib/systemd/zram-generator.conf.d/1-zram-custom.conf && \
     mv -v ./oomd.conf /usr/lib/systemd/oomd.conf.d/1-oomd-custom.conf && \
-    mv -v ./nouveau.conf /usr/lib/modprobe.d/ && \
     mkdir -p /etc/plymouth && \
     mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf && \
     mv -v ./bootc-fetch-apply-updates.service /usr/lib/systemd/system/ && \
