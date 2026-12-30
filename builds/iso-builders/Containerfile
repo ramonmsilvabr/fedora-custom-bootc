@@ -42,7 +42,7 @@ EOF
 # some configuration for anaconda
 
 COPY <<EOT /usr/share/anaconda/interactive-defaults.ks
-bootc --source-imgref registry:ghcr.io/ramonmsilvabr/fedora-gnome-nvidia:latest --target-imgref ghcr.io/ramonmsilvabr/fedora-gnome:latest
+bootc --source-imgref registry:ghcr.io/ramonmsilvabr/fedora-gnome:latest --target-imgref ghcr.io/ramonmsilvabr/fedora-gnome:latest
 EOT
 
 # ---
