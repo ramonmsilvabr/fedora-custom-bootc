@@ -23,13 +23,13 @@ LABEL org.opencontainers.image.version="${FEDORA_VERSION}.${IMAGE_VERSION}"
 RUN chmod +x ./generate-os-release-kde-plasma.sh && \
     bash -c ./generate-os-release-kde-plasma.sh
 # Stage 2 - Hardware support
-RUN grep -v '^#' ./hardware-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False  
+RUN grep -v '^#' ./hardware-rpms.list | tr '\n' ' ' | xargs dnf install -y
 # Stage 3 - Software support
-RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False && \
+RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y && \
     mkdir -p /etc/plymouth && \
     mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf
 # Stage 4 - KDE Desktop with addons
-RUN grep -v '^#' ./kde-plasma-rpms.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False
+RUN grep -v '^#' ./kde-plasma-rpms.list | tr '\n' ' ' | xargs dnf install -y
 # Stage 5 - Flatpak environment for first time use
 RUN mv -v ./flatpak-repo-config.sh /usr/libexec/ && \
     chmod +x /usr/libexec/flatpak-repo-config.sh && \
