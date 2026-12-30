@@ -41,9 +41,8 @@ git clone https://github.com/ramonmsilvabr/fedora-bootc-gnome.git
 cd fedora-bootc-gnome
 mkdir output
 sudo podman build -t localhost/bootc-generic-iso-rawhide:latest \
-  --build-arg CONTAINER_NAME=localhost/fedora-bootc-gnome:latest \
-  -f ./image-builder/Containerfile
-sudo podman run --rm --privileged   -v ./output:/output   -v ./iso/config.toml:/config.toml:ro   -v /var/lib/containers/storage:/var/lib/containers/storage   ghcr.io/osbuild/image-builder-cli:latest   build --bootc-ref localhost/bootc-installer:latest         --bootc-default-fs ext4 --blueprint /config.toml bootc-generic-iso-rawhide
+  -f ./iso-builders/Containerfile
+sudo podman run --rm --privileged   -v ./output:/output   -v ./iso/config.toml:/config.toml:ro   -v /var/lib/containers/storage:/var/lib/containers/storage   ghcr.io/osbuild/image-builder-cli:latest   build --bootc-ref localhost/bootc-installer:latest         --bootc-default-fs ext4 --blueprint /config.toml bootc-generic-iso
 ```
 
 ## Assinatura das imagens

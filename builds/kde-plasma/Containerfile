@@ -25,9 +25,7 @@ RUN chmod +x ./generate-os-release-kde-plasma.sh && \
 # Stage 2 - Hardware support
 RUN grep -v '^#' ./hardware-rpms.list | tr '\n' ' ' | xargs dnf install -y
 # Stage 3 - Software support
-RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y && \
-    mkdir -p /etc/plymouth && \
-    mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf
+RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y
 # Stage 4 - KDE Desktop with addons
 RUN grep -v '^#' ./kde-plasma-rpms.list | tr '\n' ' ' | xargs dnf install -y
 # Stage 5 - Flatpak environment for first time use
