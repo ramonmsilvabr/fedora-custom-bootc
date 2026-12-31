@@ -11,11 +11,13 @@ Funcionar como um template para quem quer construir sua própria imagem.
 
 - Imagem base: `quay.io/fedora/fedora-bootc` **Fedora Linux (bootc)**.
 - Versão distribuída atualmente: 45 (Forty Five)
-- Compositor: Mutter 51.x
-- Ambiente Desktop: GNOME Shell 51.x
+- Compositor: Mutter 51.x ou KWin.
+- Ambiente Desktop: GNOME Shell 51.x ou KDE Plasma 6.8.x
 - Firmware: Fechados/distribuídos pelo linux-firmware
-- Drivers: Open Source pelo Mesa3D
+- Drivers: Mesa 26.3.x/Mesa Flatpak do FreeDesktop Runtime.
+- Suporte NVIDIA: **nouveau** no kernel e **Zink/NVK** no userspace.
 - Módulos carregados: **ntsync**
+- Builds: Todo dia às 05:00 (UTC -3)
 
 # Construção local
 
@@ -85,7 +87,7 @@ sudo bootc switch <registro>/fedora-bootc-gnome:latest
 ```
 ## Instalação da ISO
 
-Gere a ISO com o código fonte do image-builder.
+Gere a ISO com o código fonte do image-builder. Substitua dentro do arquivo do ./iso-builders/Containerfile para o registro local.
 
 ```
 git clone https://github.com/ramonmsilvabr/fedora-bootc-gnome.git
@@ -129,6 +131,7 @@ gh secret set COSIGN_PASSWORD -R usuario/repositorio
 - Apenas dois flatpaks são inclusos:
     - **Mozilla Firefox**: Permite navegar na Web para fazer as instalações
     - **Save Desktop**: Restaura todos os outros apps.
+    - **Baazar**: Instala todos os flatpaks através da interface.
 
 ## RPMs
 
