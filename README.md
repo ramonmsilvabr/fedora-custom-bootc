@@ -40,9 +40,16 @@ Construídas localmente com o podman e o Image Builder. Faça o processo de cria
 git clone https://github.com/ramonmsilvabr/fedora-bootc-gnome.git
 cd fedora-bootc-gnome
 mkdir output
-sudo podman build -t localhost/bootc-generic-iso-rawhide:latest \
-  -f ./iso-builders/Containerfile
-sudo podman run --rm --privileged   -v ./output:/output   -v ./iso/config.toml:/config.toml:ro   -v /var/lib/containers/storage:/var/lib/containers/storage   ghcr.io/osbuild/image-builder-cli:latest   build --bootc-ref localhost/bootc-installer:latest         --bootc-default-fs ext4 --blueprint /config.toml bootc-generic-iso
+sudo podman build -t localhost/bootc-installer:latest \
+  -f ./build/iso-builders/Containerfile
+sudo podman run --rm --privileged   -v ./output:/output   \
+  -v ./iso/config.toml:/config.toml:ro   \
+  -v /var/lib/containers/storage:/var/lib/containers/storage   \
+  ghcr.io/osbuild/image-builder-cli:latest   build \
+  --bootc-ref localhost/bootc-installer:latest \
+  --bootc-default-fs ext4 \
+  --blueprint /config.toml \
+  bootc-generic-iso
 ```
 
 ## Assinatura das imagens
@@ -84,10 +91,16 @@ Gere a ISO com o código fonte do image-builder.
 git clone https://github.com/ramonmsilvabr/fedora-bootc-gnome.git
 cd fedora-bootc-gnome
 mkdir output
-sudo podman build -t localhost/bootc-generic-iso-rawhide:latest \
-  --build-arg CONTAINER_NAME=<registro>/fedora-bootc-gnome:latest \
-  -f ./image-builder/Containerfile
-sudo podman run --rm --privileged   -v ./output:/output   -v ./iso/config.toml:/config.toml:ro   -v /var/lib/containers/storage:/var/lib/containers/storage   ghcr.io/osbuild/image-builder-cli:latest   build --bootc-ref localhost/bootc-installer:latest         --bootc-default-fs ext4 --blueprint /config.toml bootc-generic-iso-rawhide
+sudo podman build -t localhost/bootc-installer:latest \
+  -f ./build/iso-builders/Containerfile
+sudo podman run --rm --privileged   -v ./output:/output   \
+  -v ./iso/config.toml:/config.toml:ro   \
+  -v /var/lib/containers/storage:/var/lib/containers/storage   \
+  ghcr.io/osbuild/image-builder-cli:latest   build \
+  --bootc-ref localhost/bootc-installer:latest \
+  --bootc-default-fs ext4 \
+  --blueprint /config.toml \
+  bootc-generic-iso
 ```
 
 ## Assinatura da imagem
