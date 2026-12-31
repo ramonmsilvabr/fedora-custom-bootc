@@ -17,12 +17,12 @@ RUN dnf upgrade -y --refresh && \
     grep -v '^#' ./hardware-rpms.list | tr '\n' ' ' | xargs dnf install -y && \
     mv -v ./0-custom-kargs.toml /usr/lib/bootc/kargs.d/
 # Stage 3 - Software support
-RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y
+RUN grep -v '^#' ./software-rpms.list | tr '\n' ' ' | xargs dnf install -y && \
     mkdir -p /usr/lib/systemd/zram-generator.conf.d /usr/lib/systemd/oomd.conf.d && \
     mv -v ./zram-generator.conf /usr/lib/systemd/zram-generator.conf.d/1-zram-custom.conf && \
     mv -v ./oomd.conf /usr/lib/systemd/oomd.conf.d/1-oomd-custom.conf && \
     mkdir -p /etc/plymouth && \
-    mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf && \ 
+    mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf && \
     mv -v ./bootc-fetch-apply-updates.service /usr/lib/systemd/system/ && \
     mv -v ./bootc-fetch-apply-updates.timer /usr/lib/systemd/system/
 # Stage 4 - GNOME Desktop with addons
