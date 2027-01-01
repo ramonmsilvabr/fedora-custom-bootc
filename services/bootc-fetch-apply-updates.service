@@ -1,28 +1,17 @@
-# /usr/lib/systemd/system/bootc-fetch-apply-updates.service
 [Unit]
 Description=Apply bootc updates
 Documentation=man:bootc(8)
 ConditionPathExists=/run/ostree-booted
+Wants=network-online.target
+After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=-/usr/bin/bootc upgrade --quiet
-StandardError=null
+# Retry every 15 min until it succeeds, giving up after 3h.
+# The leading "-" ignores any exit status, including the timeout.
+ExecStart=-/usr/bin/timeout --kill-after=1min 3h /bin/sh -c 'until /usr/bin/bootc upgrade --quiet; do sleep 15min; done'
+# An OOM kill must not mark the unit as failed
+OOMPolicy=continue
+StandardError=journal
 Nice=19
 IOSchedulingClass=idle
-
-# /usr/lib/systemd/system/service.d/10-timeout-abort.conf
-# This file is part of the systemd package.
-# See https://fedoraproject.org/wiki/Changes/Shorter_Shutdown_Timer.
-#
-# To facilitate debugging when a service fails to stop cleanly,
-# TimeoutStopFailureMode=abort is set to "crash" services that fail to stop in
-# the time allotted. This will cause the service to be terminated with SIGABRT
-# and a coredump to be generated.
-#
-# To undo this configuration change, create a mask file:
-#   sudo mkdir -p /etc/systemd/system/service.d
-#   sudo ln -sv /dev/null /etc/systemd/system/service.d/10-timeout-abort.conf
-
-[Service]
-TimeoutStopFailureMode=abort

@@ -4,10 +4,12 @@ Documentation=man:bootc(8)
 ConditionPathExists=/run/ostree-booted
 
 [Timer]
+# Shortly after every boot
 OnBootSec=10min
-# This time is relatively arbitrary and obviously expected to be overridden/changed
-OnUnitInactiveSec=1d
-# When deploying a large number of systems, it may be beneficial to increase this value to help with load on the registry.
+# Once per calendar day while running
+OnCalendar=daily
+# Catch up on a run missed while powered off
+Persistent=true
 RandomizedDelaySec=30min
 
 [Install]
